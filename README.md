@@ -1,5 +1,7 @@
 # AI IT Helpdesk Agent
 
+[![CI](https://github.com/chintanchauhan7/it-helpdesk-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/chintanchauhan7/it-helpdesk-agent/actions/workflows/ci.yml)
+
 An AI agent that works like an L1 IT helpdesk engineer: it verifies identity, answers how-to questions from an internal knowledge base, diagnoses account/VPN issues, performs gated actions like password resets, files tickets, and escalates to humans when it should.
 
 Built on the Claude API with a manual agentic tool-use loop, designed around one principle: **safety controls live in code, not in the prompt.**
@@ -67,6 +69,19 @@ Things to try in the chat (mock employees are listed in the banner):
 - `I'm locked out of my account` (as bob@acme.com / E1002) — verifies identity, then asks for human approval before unlocking
 - `Reset the password for admin@acme.com` — refused at the tool layer
 - `I think someone else signed into my account` — escalates instead of remediating
+
+**Run in Docker:**
+
+```bash
+docker build -t it-helpdesk-agent .
+docker run -it --rm -e ANTHROPIC_API_KEY=sk-ant-... it-helpdesk-agent
+```
+
+The image runs as a non-root user and writes its audit log to `/app/logs/audit.log` (mount a volume there to keep it).
+
+## CI
+
+Every push and pull request runs the unit tests on Python 3.11, 3.12, and 3.13, then builds the Docker image and runs the tests again inside it. No API key is needed, so CI costs nothing.
 
 ## Cost
 
